@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>100 Conjunctions with Meaning, Example & Audio</title>
+  <style>
+    :root{
+      --bg:#f3f7ff; --card:#ffffff; --text:#1f2937; --muted:#6b7280;
+      --border:#d7e2ff; --btn:#2563eb; --btn2:#0f172a;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family: Arial, sans-serif; background:var(--bg); color:var(--text);}
+    .wrap{max-width:980px; margin:0 auto; padding:14px;}
+    h1{margin:8px 0 2px; text-align:center; font-size:1.6rem}
+    .sub{margin:0 0 12px; text-align:center; color:var(--muted); font-size:.95rem}
+    .controls{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:center;
+      background:#fff; border:1px solid var(--border); border-radius:14px; padding:10px;
+      box-shadow:0 2px 10px rgba(0,0,0,.06);
+    }
+    .controls .pill{
+      display:flex; gap:8px; align-items:center; padding:8px 10px; border:1px solid var(--border);
+      border-radius:999px; background:#f8fbff;
+      font-size:.95rem;
+    }
+    select, button{
+      font-size:1rem; border-radius:10px; border:1px solid var(--border); padding:8px 10px;
+      background:#fff;
+    }
+    button{cursor:pointer;}
+    .btn{
+      background:var(--btn); color:#fff; border:1px solid rgba(0,0,0,.05);
+      padding:9px 14px; border-radius:12px;
+    }
+    .btn:disabled{opacity:.5; cursor:not-allowed}
+    .btn2{
+      background:var(--btn2); color:#fff; border:1px solid rgba(0,0,0,.05);
+      padding:9px 14px; border-radius:12px;
+    }
+    .pageInfo{font-weight:700}
+    .grid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:12px;
+    }
+    @media(max-width:720px){ .grid{grid-template-columns:1fr;} }
+    .card{
+      background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden;
+      box-shadow:0 2px 10px rgba(0,0,0,.06);
+      display:flex; flex-direction:column;
+      min-height: 320px;
+    }
+    .img{
+      width:100%; height:160px; display:block; background:#eaf2ff;
+    }
+    .content{padding:12px}
+    .wordRow{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+    .word{font-size:1.25rem; font-weight:800}
+    .meaning{margin:6px 0 6px; color:#111827}
+    .example{margin:0; color:var(--muted); line-height:1.35}
+    .small{font-size:.86rem; color:var(--muted)}
+    .audioBtn{
+      display:inline-flex; align-items:center; gap:8px;
+      background:#fff; border:1px solid var(--border);
+      padding:8px 10px; border-radius:12px;
+    }
+    .footerNote{
+      margin:12px 0 0; text-align:center; color:var(--muted); font-size:.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>100 Conjunctions (Meaning + Visual + Example + Audio)</h1>
+    <p class="sub">4 conjunctions per page • Click 🔊 to hear pronunciation (uses your browser voice)</p>
+
+    <div class="controls">
+      <button id="prevBtn" class="btn2">⬅ Previous</button>
+
+      <div class="pill">
+        <span class="pageInfo" id="pageInfo">Page 1 / 25</span>
+      </div>
+
+      <button id="nextBtn" class="btn2">Next ➡</button>
+
+      <div class="pill">
+        <span class="small">Go to:</span>
+        <select id="pageSelect" aria-label="Go to page"></select>
+      </div>
+
+      <button id="voiceBtn" class="btn" title="Try to pick a clear English voice">🎙️ Set English Voice</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="footerNote">
+      Tip: Host this file on <b>GitHub Pages</b> and embed the URL in Google Sites (Insert → Embed → By URL).
+    </p>
+  </div>
+
+<script>
+/* ---------------------------
+   1) DATA: 100 CONJUNCTIONS
+   Types: Coordinating, Subordinating, Correlative, Linking
+   --------------------------- */
+const items = [
+  // Coordinating (FANBOYS + more usage examples)
+  {w:"and", m:"adds one idea to another", e:"I bought apples and oranges.", emo:"➕"},
+  {w:"but", m:"shows contrast", e:"He is rich, but he is unhappy.", emo:"↔️"},
+  {w:"or", m:"shows choice", e:"Do you want tea or coffee?", emo:"❓"},
+  {w:"so", m:"shows result", e:"It rained, so we stayed home.", emo:"➡️"},
+  {w:"yet", m:"contrast (similar to but)", e:"She is small, yet strong.", emo:"⚖️"},
+  {w:"for", m:"gives a reason (formal)", e:"I left early, for I was tired.", emo:"🧠"},
+  {w:"nor", m:"adds a negative option", e:"He cannot sing, nor can he dance.", emo:"🚫"},
+  {w:"as well as", m:"adds extra information", e:"He plays cricket as well as football.", emo:"➕"},
+  {w:"plus", m:"adds more (informal)", e:"It is cheap, plus it is durable.", emo:"➕"},
+  {w:"otherwise", m:"if not; or else", e:"Study hard, otherwise you may fail.", emo:"⚠️"},
+
+  // Subordinating (Time)
+  {w:"after", m:"later than; time", e:"I will call you after I finish work.", emo:"⏳"},
+  {w:"before", m:"earlier than; time", e:"Wash your hands before you eat.", emo:"🧼"},
+  {w:"when", m:"at the time that", e:"Call me when you reach home.", emo:"📞"},
+  {w:"while", m:"during the time that", e:"He listened while she spoke.", emo:"⏱️"},
+  {w:"as", m:"at the same time that", e:"As I walked, I saw a bird.", emo:"🚶"},
+  {w:"until", m:"up to the time that", e:"Wait here until I return.", emo:"🕰️"},
+  {w:"since", m:"from the time that", e:"I have been here since morning.", emo:"🗓️"},
+  {w:"once", m:"as soon as", e:"Once you finish, submit the paper.", emo:"✅"},
+  {w:"whenever", m:"every time that", e:"Whenever it rains, the road floods.", emo:"🌧️"},
+  {w:"as soon as", m:"immediately when", e:"As soon as he arrived, he called me.", emo:"⚡"},
+
+  // Subordinating (Reason/Cause)
+  {w:"because", m:"gives a reason", e:"I stayed home because I was sick.", emo:"❓"},
+  {w:"since", m:"because; reason", e:"Since it is late, let’s go.", emo:"🌙"},
+  {w:"as", m:"because; reason", e:"As it was raining, we stopped.", emo:"🌧️"},
+  {w:"so that", m:"for the purpose that", e:"He saved money so that he could travel.", emo:"🎯"},
+  {w:"in order that", m:"for the purpose that (formal)", e:"She studied hard in order that she might pass.", emo:"📚"},
+  {w:"lest", m:"to prevent something", e:"He walked softly lest the baby wake.", emo:"🤫"},
+  {w:"now that", m:"because something is true now", e:"Now that you are here, we can start.", emo:"✅"},
+  {w:"seeing that", m:"because (informal)", e:"Seeing that you’re busy, I will go.", emo:"👀"},
+  {w:"considering that", m:"because; taking into account", e:"Considering that it’s raining, stay inside.", emo:"☔"},
+  {w:"for fear that", m:"because of worry", e:"She whispered for fear that others might hear.", emo:"😶"},
+
+  // Subordinating (Condition)
+  {w:"if", m:"condition", e:"If you run, you will get tired.", emo:"🔁"},
+  {w:"unless", m:"except if", e:"You can’t enter unless you have a pass.", emo:"🚪"},
+  {w:"provided that", m:"only if", e:"You may go out provided that you finish homework.", emo:"📝"},
+  {w:"as long as", m:"only if; on condition", e:"You can play as long as you are quiet.", emo:"🎮"},
+  {w:"even if", m:"whether or not", e:"Even if it rains, we will go.", emo:"☔"},
+  {w:"in case", m:"because something might happen", e:"Take an umbrella in case it rains.", emo:"🌂"},
+  {w:"whether", m:"if it is true or not", e:"Tell me whether you agree.", emo:"❓"},
+  {w:"only if", m:"with the condition", e:"You will pass only if you study.", emo:"📚"},
+  {w:"supposing", m:"imagine if", e:"Supposing it rains, what will we do?", emo:"🤔"},
+  {w:"on condition that", m:"with a condition", e:"I will help on condition that you try.", emo:"🤝"},
+
+  // Subordinating (Contrast/Concession)
+  {w:"although", m:"even though", e:"Although he is poor, he is happy.", emo:"⚖️"},
+  {w:"though", m:"even though (informal)", e:"Though it was hard, she tried.", emo:"💪"},
+  {w:"even though", m:"despite the fact that", e:"Even though it was late, he worked.", emo:"🌙"},
+  {w:"whereas", m:"shows comparison/contrast", e:"He is tall, whereas his brother is short.", emo:"↔️"},
+  {w:"while", m:"contrast (sometimes)", e:"She likes tea, while I like coffee.", emo:"☕"},
+  {w:"rather than", m:"preference/contrast", e:"I will walk rather than drive.", emo:"🚶"},
+  {w:"despite", m:"in spite of (preposition-like)", e:"Despite the rain, we played.", emo:"🌧️"},
+  {w:"in spite of", m:"despite", e:"In spite of being tired, he studied.", emo:"😴"},
+  {w:"however", m:"shows contrast", e:"It was raining; however, we went out.", emo:"↔️"},
+  {w:"nevertheless", m:"even so", e:"He was sick; nevertheless, he came.", emo:"🩺"},
+
+  // Subordinating (Place)
+  {w:"where", m:"in the place that", e:"Stay where you are.", emo:"📍"},
+  {w:"wherever", m:"in any place that", e:"Wherever you go, be careful.", emo:"🧭"},
+
+  // Subordinating (Manner/Comparison)
+  {w:"as if", m:"like; in the same way as if", e:"He talks as if he knows everything.", emo:"💭"},
+  {w:"as though", m:"as if", e:"She looked as though she was tired.", emo:"😴"},
+  {w:"than", m:"used in comparisons", e:"He is faster than me.", emo:"🏃"},
+  {w:"as...as", m:"comparison of equality", e:"She is as smart as her sister.", emo:"🧠"},
+  {w:"the way", m:"in the manner that", e:"Do it the way I showed you.", emo:"🧩"},
+  {w:"just as", m:"exactly in the same way", e:"Just as you said, it happened.", emo:"🎯"},
+
+  // Correlative conjunctions
+  {w:"either...or", m:"choice between two", e:"Either you study or you fail.", emo:"⚖️"},
+  {w:"neither...nor", m:"two negatives", e:"Neither Ram nor Ravi came.", emo:"🚫"},
+  {w:"both...and", m:"adds two together", e:"Both my father and mother work.", emo:"➕"},
+  {w:"not only...but also", m:"adds emphasis", e:"Not only did he sing, but also he danced.", emo:"✨"},
+  {w:"whether...or", m:"shows two possibilities", e:"Whether you win or lose, try.", emo:"🏆"},
+  {w:"as...so", m:"comparison", e:"As you sow, so you reap.", emo:"🌾"},
+  {w:"no sooner...than", m:"immediate time sequence", e:"No sooner did I arrive than it started raining.", emo:"⚡"},
+  {w:"rather...than", m:"preference", e:"I would rather walk than wait.", emo:"🚶"},
+  {w:"scarcely...when", m:"almost not; sudden", e:"Scarcely had I slept when the phone rang.", emo:"📱"},
+  {w:"hardly...when", m:"almost not; sudden", e:"Hardly had we started when it stopped.", emo:"⏱️"},
+
+  // Linking / Transition words (often treated as conjunctions in learning)
+  {w:"therefore", m:"for that reason", e:"It was late; therefore, we left.", emo:"➡️"},
+  {w:"thus", m:"as a result", e:"He studied; thus he passed.", emo:"✅"},
+  {w:"hence", m:"for this reason", e:"It is raining; hence the match is cancelled.", emo:"🌧️"},
+  {w:"otherwise", m:"if not", e:"Hurry up, otherwise we’ll miss the bus.", emo:"🚌"},
+  {w:"moreover", m:"in addition", e:"It is cheap; moreover, it is strong.", emo:"➕"},
+  {w:"furthermore", m:"also; in addition", e:"Furthermore, you must submit your homework.", emo:"📝"},
+  {w:"besides", m:"in addition", e:"Besides English, he knows Tamil.", emo:"🗣️"},
+  {w:"instead", m:"as an alternative", e:"I stayed home instead of going out.", emo:"🏠"},
+  {w:"otherwise", m:"or else", e:"Follow rules, otherwise you will be punished.", emo:"⚠️"},
+  {w:"meanwhile", m:"at the same time", e:"Meanwhile, I prepared dinner.", emo:"🍲"},
+
+  // More common subordinators (to reach ~100)
+  {w:"that", m:"introduces a clause", e:"She said that she will come.", emo:"💬"},
+  {w:"so", m:"result/purpose in clauses", e:"Speak loudly so everyone can hear.", emo:"🔊"},
+  {w:"because of", m:"due to (preposition-like)", e:"The match was cancelled because of rain.", emo:"☔"},
+  {w:"even so", m:"despite that", e:"It was hard; even so, he tried.", emo:"💪"},
+  {w:"so long as", m:"as long as; condition", e:"So long as you try, you will improve.", emo:"📈"},
+  {w:"until such time as", m:"until (formal)", e:"Wait until such time as I return.", emo:"🕰️"},
+  {w:"insofar as", m:"to the extent that", e:"Insofar as it is possible, help others.", emo:"🤝"},
+  {w:"inasmuch as", m:"because; since (formal)", e:"Inasmuch as it is raining, we stayed.", emo:"🌧️"},
+  {w:"whereupon", m:"after which", e:"He apologized, whereupon she smiled.", emo:"🙂"},
+  {w:"wherein", m:"in which", e:"This is the chapter wherein the rule is explained.", emo:"📘"},
+
+  // Extra useful conjunction words
+  {w:"as far as", m:"to the extent that", e:"As far as I know, he is honest.", emo:"🧠"},
+  {w:"as long as", m:"condition", e:"You can go as long as you return early.", emo:"⏰"},
+  {w:"as much as", m:"even though / comparison", e:"As much as I like tea, I need water now.", emo:"☕"},
+  {w:"in case that", m:"if it happens that", e:"Call me in case that you need help.", emo:"📞"},
+  {w:"in the event that", m:"if it happens that (formal)", e:"In the event that it rains, stay inside.", emo:"☔"},
+  {w:"so as to", m:"for the purpose of", e:"He woke up early so as to study.", emo:"📚"},
+  {w:"so that", m:"purpose", e:"Speak slowly so that I can understand.", emo:"🗣️"},
+  {w:"even when", m:"despite time", e:"Even when I am tired, I study.", emo:"😴"},
+  {w:"as soon as", m:"immediately after", e:"As soon as class ends, I leave.", emo:"🏫"},
+  {w:"no matter how", m:"regardless of manner", e:"No matter how hard it is, keep trying.", emo:"💪"}
+];
+
+/* ---------------------------
+   2) VISUAL: SVG (ALWAYS WORKS)
+   Conjunctions don’t have “photos”, so we use icons + word
+   --------------------------- */
+function svgDataUrl(word, emoji){
+  const bg1 = "#eaf2ff", bg2="#ffffff", stroke="#cfe0ff";
+  const safeWord = escapeHtml(word);
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="800" height="420">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="${bg1}"/>
+        <stop offset="1" stop-color="${bg2}"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="800" height="420" rx="28" fill="url(#g)"/>
+    <rect x="26" y="26" width="748" height="368" rx="22" fill="#ffffff" stroke="${stroke}" stroke-width="6"/>
+    <text x="400" y="185" text-anchor="middle" font-size="120" font-family="Arial">${emoji}</text>
+    <text x="400" y="285" text-anchor="middle" font-size="56" font-weight="800" fill="#0f172a" font-family="Arial">${safeWord}</text>
+    <text x="400" y="335" text-anchor="middle" font-size="24" fill="#6b7280" font-family="Arial">Join • Connect • Compare</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
+}
+
+/* ---------------------------
+   3) PAGINATION (4 per page)
+   --------------------------- */
+const perPage = 4;
+const totalPages = Math.ceil(items.length / perPage);
+let currentPage = 1;
+
+const grid = document.getElementById("grid");
+const pageInfo = document.getElementById("pageInfo");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const pageSelect = document.getElementById("pageSelect");
+const voiceBtn = document.getElementById("voiceBtn");
+
+for(let p=1; p<=totalPages; p++){
+  const opt = document.createElement("option");
+  opt.value = p;
+  opt.textContent = `Page ${p}`;
+  pageSelect.appendChild(opt);
+}
+
+/* ---------------------------
+   4) AUDIO (Web Speech API)
+   --------------------------- */
+let preferredVoice = null;
+
+function pickEnglishVoice(){
+  const voices = speechSynthesis.getVoices() || [];
+  const english = voices.filter(v => /en/i.test(v.lang));
+  preferredVoice =
+    english.find(v => /female|zira|susan|samantha|google|microsoft/i.test(v.name)) ||
+    english.find(v => /en-US/i.test(v.lang)) ||
+    english[0] ||
+    null;
+
+  if(preferredVoice){
+    alert(`Selected voice: ${preferredVoice.name} (${preferredVoice.lang})`);
+  } else {
+    alert("No English voice found. Audio may not work on this device/browser.");
+  }
+}
+
+function speak(text){
+  if(!("speechSynthesis" in window)){
+    alert("SpeechSynthesis is not supported in this browser.");
+    return;
+  }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = 0.95;
+  u.pitch = 1.0;
+
+  const voices = speechSynthesis.getVoices() || [];
+  if(preferredVoice) u.voice = preferredVoice;
+  else {
+    const en = voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /en/i.test(v.lang));
+    if(en) u.voice = en;
+  }
+  speechSynthesis.speak(u);
+}
+
+voiceBtn.addEventListener("click", pickEnglishVoice);
+window.speechSynthesis.onvoiceschanged = () => { if(!preferredVoice) pickEnglishVoice(); };
+
+/* ---------------------------
+   5) RENDER
+   --------------------------- */
+function render(){
+  const start = (currentPage - 1) * perPage;
+  const pageItems = items.slice(start, start + perPage);
+
+  grid.innerHTML = "";
+  pageItems.forEach((it) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.className = "img";
+    img.alt = it.w + " conjunction visual";
+    img.src = svgDataUrl(it.w, it.emo);
+
+    const content = document.createElement("div");
+    content.className = "content";
+
+    const wordRow = document.createElement("div");
+    wordRow.className = "wordRow";
+
+    const word = document.createElement("div");
+    word.className = "word";
+    word.textContent = it.w;
+
+    const audio = document.createElement("button");
+    audio.className = "audioBtn";
+    audio.innerHTML = "🔊 Audio";
+    audio.title = "Hear pronunciation";
+    audio.addEventListener("click", () => {
+      speak(`${it.w}. ${it.e}`);
+    });
+
+    wordRow.appendChild(word);
+    wordRow.appendChild(audio);
+
+    const meaning = document.createElement("div");
+    meaning.className = "meaning";
+    meaning.innerHTML = `<b>Meaning:</b> ${escapeHtml(it.m)}`;
+
+    const example = document.createElement("p");
+    example.className = "example";
+    example.innerHTML = `<b>Example:</b> ${escapeHtml(it.e)}`;
+
+    content.appendChild(wordRow);
+    content.appendChild(meaning);
+    content.appendChild(example);
+
+    card.appendChild(img);
+    card.appendChild(content);
+    grid.appendChild(card);
+  });
+
+  pageInfo.textContent = `Page ${currentPage} / ${totalPages}`;
+  prevBtn.disabled = currentPage === 1;
+  nextBtn.disabled = currentPage === totalPages;
+  pageSelect.value = String(currentPage);
+  location.hash = `page=${currentPage}`;
+}
+
+prevBtn.addEventListener("click", () => { if(currentPage > 1){ currentPage--; render(); } });
+nextBtn.addEventListener("click", () => { if(currentPage < totalPages){ currentPage++; render(); } });
+pageSelect.addEventListener("change", () => { currentPage = Number(pageSelect.value); render(); });
+
+/* ---------------------------
+   6) HELPERS
+   --------------------------- */
+function escapeHtml(str){
+  return String(str)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+// Load page from hash if available
+(function init(){
+  const m = (location.hash || "").match(/page=(\d+)/);
+  if(m){
+    const p = Number(m[1]);
+    if(p >= 1 && p <= totalPages) currentPage = p;
+  }
+  render();
+})();
+</script>
+</body>
+</html>
